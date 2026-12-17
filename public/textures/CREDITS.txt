@@ -1,0 +1,146 @@
+Textures are equirectangular maps for 3D rendering.
+
+Most maps are by Solar System Scope, licensed under Creative Commons
+Attribution 4.0 International (CC BY 4.0).
+
+Source: https://www.solarsystemscope.com/textures/
+License: https://creativecommons.org/licenses/by/4.0/
+Wikimedia Commons category: https://commons.wikimedia.org/wiki/Category:Solar_System_Scope
+
+Planet surfaces (and Earth's cloud layer) in this folder are 4K
+(4096 x 2048) maps, renamed for the app:
+  mercury.jpg, venus.jpg (atmosphere), earth.jpg (daymap),
+  earth_clouds.jpg, mars.jpg, jupiter.jpg, saturn.jpg,
+  uranus.jpg, neptune.jpg
+
+Where Wikimedia only has an 8K Solar System Scope original (Mercury,
+Earth daymap, Earth clouds, Mars), the 8K file was downloaded and
+reduced to 4K with Lanczos resampling so the browser WebGL scene stays
+lighter than eight native 8K maps. Jupiter and Saturn Wikimedia files
+labelled "8K" are already 4096 x 2048 and are used as published.
+Venus uses the official 4K atmosphere map.
+
+Uranus and Neptune are only published at 2K by Solar System Scope.
+Those two maps come from ESO Supernova 10,000 x 5,000 atmospheric
+reconstructions (credit: NASA, via ESO Supernova), CC BY 4.0, reduced
+to 4096 x 2048:
+  https://supernova.eso.org/exhibition/images/uranusmap-10x5k-CC/
+  https://supernova.eso.org/germany/exhibition/images/NEP0VTT1-CC-10x5k/
+
+Companion and remaining maps:
+  saturn_rings.png — Solar System Scope 8K ring map (8192 x 500)
+  sun.jpg, moon.jpg, stars.jpg (Milky Way starfield) — Solar System
+  Scope 2K maps via Wikimedia Commons
+
+  uranus_rings.png — generated radial-slice map (16384 x 512), not a
+  spacecraft mosaic. Solar System Scope and NASA do not publish a
+  comparable public Uranus ring texture. Ring radii, widths, and
+  optical depths follow the NASA Uranian Rings Fact Sheet
+  (https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranringfact.html)
+  for rings 6, 5, 4, alpha, beta, eta, gamma, delta, lambda, epsilon,
+  and the 2003 outer rings nu (R/2003 U 2) and mu (R/2003 U 1). Zeta
+  (absent from that sheet: 39 600 km, width 3 500 km, plus a 5 000 km
+  inward extension) follows the USGS Gazetteer of Planetary
+  Nomenclature and the PDS Ring-Moon Systems Node compilation
+  (Nicholson et al. 2018). The texture uses mid-gray display colors (not the true ~0.015 albedo)
+  so the main rings stay visible in the scene, with fully transparent
+  alpha in the gaps; the narrowest dense rings are
+  drawn at a minimum of 3 pixels (~13 km) so they stay visible at
+  this span. Reproduce with: python3 scripts/generate-uranus-rings.py
+
+
+  pluto.jpg — Pluto New Horizons Global Mosaic 300 m (July 2017, 8-bit),
+    resized to 4096×2048. USGS / NASA / JHUAPL / SwRI. Public domain.
+    https://planetarymaps.usgs.gov/mosaic/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif
+    https://astrogeology.usgs.gov/search/map/pluto_newhorizons_global_mosaic_300m_jul2017
+
+  charon.jpg — Charon New Horizons Global Mosaic 300 m (July 2017, 8-bit),
+    resized to 2048×1024. USGS / NASA / JHUAPL / SwRI. Public domain.
+    https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif
+    https://astrogeology.usgs.gov/search/map/charon_newhorizons_global_mosaic_300m_jul2017
+
+Please retain this credit if you redistribute the textures.
+
+Moon maps (equirectangular, mostly 1024 x 512; Deimos is 2048 x 1024)
+are NASA / USGS / PDS public-domain mosaics, not Solar System Scope.
+Use constraints, where stated, ask that authors be cited. The app
+falls back to a procedural material if a map is missing or fails to
+load. Mimas, Miranda, Ariel, Umbriel, Titania, Oberon and Proteus have
+no suitable public global mosaic in this set and use that fallback.
+
+  phobos.jpg — Phobos Viking Global Mosaic (DLR-controlled), 1024 px.
+    USGS Astrogeology / Phil Stooke / NASA PDS. Public domain.
+    https://astrogeology.usgs.gov/search/map/phobos_viking_global_mosaic_5m
+
+  deimos.jpg — Stooke cylindrical Viking/MRO mosaic, resized 2048 x 1024.
+    Philip Stooke (with Chris Jongkind and Megan Arntz); NASA PDS Small
+    Bodies Node. Public domain (see the Stooke map guide). The PDS
+    archive at sbnarchive.psi.edu may be blocked by a bot check; the
+    committed file was obtained from the same mosaic hosted at
+    https://solarviews.com/raw/mars/deimoscyl4.jpg
+    Official landing page:
+    https://sbnarchive.psi.edu/pds4/non_mission/small_bodies.stooke.maps/miscellaneous/00_map_guide.html#deimos
+
+  io.jpg — Io Galileo SSI / Voyager Color Merged Global Mosaic 1 km.
+    USGS Astrogeology; NASA Galileo / Voyager. Public domain.
+    https://astrogeology.usgs.gov/search/map/io_galileo_ssi_voyager_color_merged_global_mosaic_1km
+
+  europa.jpg — Europa Voyager–Galileo SSI Global Mosaic 500 m, 1024 px.
+    USGS / Tammy Becker and collaborators; NASA. A small unobserved
+    south-polar gap was filled for sphere wrapping
+    (scripts/fill-moon-texture-gaps.py); the fill is not spacecraft
+    imagery.
+    https://astrogeology.usgs.gov/search/map/europa_voyager_galileo_ssi_global_mosaic_500m
+
+  ganymede.jpg — Ganymede Voyager–Galileo SSI Color Global Mosaic 1.4 km.
+    USGS Astrogeology; NASA. Small polar coverage gaps filled as above.
+    https://astrogeology.usgs.gov/search/map/ganymede_voyager_galileo_ssi_color_global_mosaic_1_4km
+
+  callisto.jpg — Callisto Galileo/Voyager Global Mosaic 1 km, 1024 px.
+    USGS Astrogeology; NASA. Small polar coverage gaps filled as above.
+    https://astrogeology.usgs.gov/search/map/callisto_galileo_voyager_global_mosaic_1km
+
+  enceladus.jpg — Enceladus Cassini Global Mosaic 110 m, 1024 px browse.
+    USGS / Cassini ISS (Roatsch et al.). Public domain.
+    https://astrogeology.usgs.gov/search/map/enceladus_cassini_global_mosaic_110m
+
+  tethys.jpg — Tethys Cassini Global Mosaic 293 m, 1024 px browse.
+    USGS / Cassini ISS (Roatsch, Kersten, Hoffmeister, Waehlisch).
+    https://astrogeology.usgs.gov/search/map/tethys_cassini_global_mosaic_293m
+
+  dione.jpg — Dione Cassini–Voyager Global Mosaic 154 m, 1024 px browse.
+    USGS / NASA / JPL / Space Science Institute. Public domain.
+    https://astrogeology.usgs.gov/search/map/dione_cassini_voyager_global_mosaic_154m
+
+  rhea.jpg — Rhea Cassini–Voyager Global Mosaic 417 m, 1024 px browse.
+    Thomas Roatsch, E. Kersten, A. Hoffmeister, M. Waehlisch; USGS.
+    https://astrogeology.usgs.gov/search/map/rhea_cassini_voyager_global_mosaic_417m
+
+  titan.jpg — Titan Cassini ISS Global Mosaic 4005 m, 1024 px (near-IR,
+    not natural-color RGB). USGS / NASA / JPL / Cassini.
+    https://astrogeology.usgs.gov/search/map/titan_cassini_iss_global_mosaic_4005m
+
+  iapetus.jpg — Iapetus Cassini–Voyager Global Mosaic 803 m, 1024 px.
+    USGS / Cassini / JPL. Public domain.
+    https://astrogeology.usgs.gov/search/map/iapetus_cassini_voyager_global_mosaic_803m
+
+  triton.jpg — Triton Voyager 2 Global Color Mosaic 600 m, 1024 px.
+    NASA/JPL; Paul Schenk, LPI; USGS. Voyager 2 did not image most of
+    the north; that unobserved region (and the mosaic's bright coverage
+    rim) was filled for sphere wrapping
+    (scripts/fill-moon-texture-gaps.py). The northern cap is a
+    visualization fill, not Voyager imagery.
+    https://astrogeology.usgs.gov/search/map/triton_voyager_2_global_color_mosaic_600m
+
+
+  pluto.jpg — Pluto New Horizons Global Mosaic 300 m (July 2017, 8-bit),
+    resized to 4096×2048. USGS / NASA / JHUAPL / SwRI. Public domain.
+    https://planetarymaps.usgs.gov/mosaic/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif
+    https://astrogeology.usgs.gov/search/map/pluto_newhorizons_global_mosaic_300m_jul2017
+
+  charon.jpg — Charon New Horizons Global Mosaic 300 m (July 2017, 8-bit),
+    resized to 2048×1024. USGS / NASA / JHUAPL / SwRI. Public domain.
+    https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif
+    https://astrogeology.usgs.gov/search/map/charon_newhorizons_global_mosaic_300m_jul2017
+
+Please retain this credit if you redistribute the textures.
